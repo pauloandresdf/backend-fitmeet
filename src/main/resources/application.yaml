@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: xp-api
+  datasource:
+    url: jdbc:postgresql://localhost:5433/xp_database
+    username: bootcamp_user
+    password: bootcamp_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate # Usamos validate porque o Liquibase cuidará do schema
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    enabled: true
+
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET:dGhpcyBpcyBhIHZlcnkgc2VjcmV0IGtleSBmb3IgeHAtYXBpIGJvb3RjYW1wIHN5c21hcCAyMDI2IQ==}
+      expiration: 28800000 # 8 horas em milissegundos
+
+aws:
+  s3:
+    bucket: xp-api-avatars
+    endpoint: http://localhost:4566
+    region: us-east-1
+    access-key: test
+    secret-key: test
+

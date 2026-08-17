@@ -1,0 +1,277 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_user
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+              - column:
+                  name: cpf
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+              - column:
+                  name: avatar
+                  type: VARCHAR(255)
+              - column:
+                  name: xp
+                  type: INT
+              - column:
+                  name: level
+                  type: INT
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+
+  - changeSet:
+      id: 2
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_activity_type
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: description
+                  type: VARCHAR(255)
+              - column:
+                  name: image
+                  type: VARCHAR(255)
+
+  - changeSet:
+      id: 3
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_activity
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+              - column:
+                  name: description
+                  type: VARCHAR(255)
+              - column:
+                  name: confirmation_code
+                  type: VARCHAR(255)
+              - column:
+                  name: image
+                  type: VARCHAR(255)
+              - column:
+                  name: scheduled_date
+                  type: TIMESTAMP
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+              - column:
+                  name: deleted_at
+                  type: TIMESTAMP
+              - column:
+                  name: completed_at
+                  type: TIMESTAMP
+              - column:
+                  name: is_private
+                  type: BOOLEAN
+              - column:
+                  name: activity_type_id
+                  type: UUID
+              - column:
+                  name: creator_id
+                  type: UUID
+        - addForeignKeyConstraint:
+            baseTableName: tb_activity
+            baseColumnNames: activity_type_id
+            referencedTableName: tb_activity_type
+            referencedColumnNames: id
+            constraintName: fk_tb_activity_activity_type
+        - addForeignKeyConstraint:
+            baseTableName: tb_activity
+            baseColumnNames: creator_id
+            referencedTableName: tb_user
+            referencedColumnNames: id
+            constraintName: fk_tb_activity_creator
+
+  - changeSet:
+      id: 4
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_activity_address
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: latitude
+                  type: DOUBLE PRECISION
+              - column:
+                  name: longitude
+                  type: DOUBLE PRECISION
+              - column:
+                  name: activity_id
+                  type: UUID
+        - addForeignKeyConstraint:
+            baseTableName: tb_activity_address
+            baseColumnNames: activity_id
+            referencedTableName: tb_activity
+            referencedColumnNames: id
+            constraintName: fk_tb_activity_address_activity
+
+  - changeSet:
+      id: 5
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_activity_participant
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: approved
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: confirmed_at
+                  type: TIMESTAMP
+              - column:
+                  name: activity_id
+                  type: UUID
+              - column:
+                  name: user_id
+                  type: UUID
+        - addForeignKeyConstraint:
+            baseTableName: tb_activity_participant
+            baseColumnNames: activity_id
+            referencedTableName: tb_activity
+            referencedColumnNames: id
+            constraintName: fk_tb_activity_participant_activity
+        - addForeignKeyConstraint:
+            baseTableName: tb_activity_participant
+            baseColumnNames: user_id
+            referencedTableName: tb_user
+            referencedColumnNames: id
+            constraintName: fk_tb_activity_participant_user
+
+  - changeSet:
+      id: 6
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_achievement
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+              - column:
+                  name: criterion
+                  type: VARCHAR(255)
+
+  - changeSet:
+      id: 7
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_user_achievement
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+              - column:
+                  name: achievement_id
+                  type: UUID
+        - addForeignKeyConstraint:
+            baseTableName: tb_user_achievement
+            baseColumnNames: user_id
+            referencedTableName: tb_user
+            referencedColumnNames: id
+            constraintName: fk_tb_user_achievement_user
+        - addForeignKeyConstraint:
+            baseTableName: tb_user_achievement
+            baseColumnNames: achievement_id
+            referencedTableName: tb_achievement
+            referencedColumnNames: id
+            constraintName: fk_tb_user_achievement_achievement
+
+  - changeSet:
+      id: 8
+      author: bootcamp
+      changes:
+        - createTable:
+            tableName: tb_preference
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+              - column:
+                  name: activity_type_id
+                  type: UUID
+        - addForeignKeyConstraint:
+            baseTableName: tb_preference
+            baseColumnNames: user_id
+            referencedTableName: tb_user
+            referencedColumnNames: id
+            constraintName: fk_tb_preference_user
+        - addForeignKeyConstraint:
+            baseTableName: tb_preference
+            baseColumnNames: activity_type_id
+            referencedTableName: tb_activity_type
+            referencedColumnNames: id
+            constraintName: fk_tb_preference_activity_type
