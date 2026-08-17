@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: xp-api-db
+    environment:
+      POSTGRES_DB: xp_database
+      POSTGRES_USER: bootcamp_user
+      POSTGRES_PASSWORD: bootcamp_password
+    ports:
+      - "5433:5432"
+    networks:
+      - xp-network
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: xp-api-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEFAULT_REGION=us-east-1
+    networks:
+      - xp-network
+
+  api:
+    build: ./backend
+    container_name: xp-api-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/xp_database
+      AWS_S3_ENDPOINT: http://localstack:4566
+    depends_on:
+      - db
+      - localstack
+    networks:
+      - xp-network
+
+networks:
+  xp-network:
+    driver: bridge
